@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creeper Launcher</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="cube">C</div><div><b>CREEPER</b><small>LAUNCHER</small></div></div>
+    <div class="nav-label">МЕНЮ</div>
+    <button class="nav active" data-page="home">⌂ <span>Главная</span></button>
+    <button class="nav" data-page="versions">▦ <span>Версии</span></button>
+    <button class="nav" data-page="mods">✣ <span>Моды и сборки</span></button>
+    <button class="nav" data-page="servers">◎ <span>Серверы</span></button>
+    <div class="nav-label second">ИНСТРУМЕНТЫ</div>
+    <button class="nav" data-page="settings">⚙ <span>Настройки</span></button>
+    <button class="nav" data-page="logs">≋ <span>Консоль</span></button>
+    <div class="side-bottom"><div class="online-dot"></div><span>Лаунчер готов</span><small>v1.0.0</small></div>
+  </aside>
+  <main class="main">
+    <header><div class="crumb">CREEPER <span>/</span> <b id="pageName">ГЛАВНАЯ</b></div><div class="account"><div class="avatar">☻</div><div><b id="playerName">Гость</b><small id="accountState">Не авторизован</small></div><button id="loginBtn" class="login">Войти</button></div></header>
+    <section id="home" class="page show">
+      <div class="hero"><div class="hero-content"><div class="eyebrow"><i></i> ТВОЁ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ</div><h1>ПОРА<br><em>ИГРАТЬ.</em></h1><p>Выбирай версию, настраивай сборку и отправляйся исследовать миры Minecraft.</p><div class="play-row"><button id="playBtn" class="play">▶ <span>ЗАПУСТИТЬ ИГРУ</span></button><div class="selected"><small>ВЫБРАННАЯ ВЕРСИЯ</small><b id="selectedVersion">Загрузка...</b></div></div></div><div class="hero-mark">C</div></div>
+      <div class="section-head"><div><small>ТВОЯ БИБЛИОТЕКА</small><h2>Быстрый доступ</h2></div><button class="text-btn" data-goto="versions">Все версии ↗</button></div>
+      <div class="tiles"><div class="tile"><span class="tile-icon">▦</span><small>ВЕРСИИ</small><b id="versionCount">—</b><p>Доступно в каталоге</p></div><div class="tile"><span class="tile-icon">♧</span><small>АККАУНТ</small><b id="tilePlayer">Гость</b><p>Microsoft профиль</p></div><div class="tile"><span class="tile-icon">⚡</span><small>ОПЕРАТИВНАЯ ПАМЯТЬ</small><b id="tileRam">4 GB</b><p>Выделено игре</p></div></div>
+    </section>
+    <section id="versions" class="page"><div class="page-title"><small>КАТАЛОГ ИГРЫ</small><h1>Версии Minecraft</h1><p>Выбери нужный релиз или экспериментальную сборку.</p></div><div class="filters"><input id="versionSearch" placeholder="⌕  Поиск версии, например 1.20.4"><select id="typeFilter"><option value="all">Все типы</option><option value="release">Release</option><option value="snapshot">Snapshot</option><option value="old_beta">Beta</option><option value="old_alpha">Alpha</option></select></div><div id="versionGrid" class="version-grid"><div class="empty">Загружаем список версий...</div></div></section>
+    <section id="mods" class="page"><div class="page-title"><small>КАСТОМИЗАЦИЯ</small><h1>Моды и сборки</h1><p>Подготовь свой Minecraft под любимый стиль игры.</p></div><div class="feature-grid"><div class="feature"><b>FABRIC</b><p>Лёгкий и быстрый модлоадер. Поддержка модов Fabric доступна в конфигурации запуска.</p></div><div class="feature"><b>FORGE</b><p>Популярная платформа модификаций. Выбор загрузчика появится при запуске.</p></div><div class="feature"><b>NEOFORGE</b><p>Современная экосистема модов для новых версий Minecraft.</p></div><div class="feature"><b>MODPACKS</b><p>Папки сборок изолированы. Интеграция каталога модов — следующий этап проекта.</p></div></div><p class="note">Установка сторонних модов пока не включена в эту сборку. Не скачивай моды с неизвестных сайтов.</p></section>
+    <section id="servers" class="page"><div class="page-title"><small>МУЛЬТИПЛЕЕР</small><h1>Мои серверы</h1><p>Сохраняй адреса любимых серверов.</p></div><div class="server-add"><input id="serverName" placeholder="Название сервера"><input id="serverAddress" placeholder="play.example.net"><button id="addServer">Добавить</button></div><div id="serverList" class="server-list"></div></section>
+    <section id="settings" class="page"><div class="page-title"><small>ПЕРСОНАЛИЗАЦИЯ</small><h1>Настройки</h1><p>Настрой производительность и параметры запуска.</p></div><div class="settings-card"><div class="setting"><div><b>Оперативная память</b><p>Максимум памяти для Minecraft</p></div><select id="ram"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>16</option></select><span>GB</span></div><div class="setting"><div><b>Минимальная память</b><p>Начальное выделение памяти</p></div><select id="minRam"><option>1</option><option>2</option><option>3</option><option>4</option></select><span>GB</span></div><div class="setting"><div><b>Разрешение окна</b><p>Размер игрового окна</p></div><select id="resolution"><option value="1280x720">1280 × 720</option><option value="1600x900">1600 × 900</option><option value="1920x1080">1920 × 1080</option></select></div><div class="setting"><div><b>Microsoft OAuth Client ID</b><p>Идентификатор приложения для безопасного входа</p></div><input id="clientId" placeholder="Вставь Client ID"></div><div class="setting"><div><b>Папка игры</b><p>Файлы Minecraft и игровые профили</p></div><button id="openFolder" class="secondary">Открыть папку</button></div><button id="saveSettings" class="save">СОХРАНИТЬ НАСТРОЙКИ</button><div id="settingsMsg" class="message"></div></div></section>
+    <section id="logs" class="page"><div class="page-title"><small>ДИАГНОСТИКА</small><h1>Консоль</h1><p>События загрузки и сообщения игрового процесса.</p></div><pre id="console">Creeper Launcher готов к работе.\nЗдесь появятся сообщения загрузчика.</pre></section>
+    <footer><span>© 2026 CREEPER LAUNCHER</span><span>Сделано для игроков <b>◆</b></span></footer>
+  </main>
+</div><div id="toast" class="toast"></div><script src="renderer.js"></script></body></html>

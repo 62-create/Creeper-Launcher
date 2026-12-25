@@ -1,0 +1,25 @@
+{
+  "name": "creeper-launcher",
+  "version": "1.0.0",
+  "description": "Creeper Launcher — Minecraft Java launcher for Windows",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "minecraft-java-core": "^4.2.9"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.creeperlauncher.app",
+    "productName": "Creeper Launcher",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json", "node_modules/**/*"],
+    "win": { "target": ["nsis"], "artifactName": "Creeper-Launcher-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+  }
+}

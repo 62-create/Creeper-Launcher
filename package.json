@@ -1,42 +1,9 @@
 
-{
-  "name": "creeper-launcher",
-  "version": "1.0.0",
-  "description": "Creeper Launcher - Minecraft Java Launcher",
-  "main": "main.cjs",
-  "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win nsis --publish never"
-  },
-  "dependencies": {
-    "minecraft-java-core": "^4.2.9"
-  },
-  "devDependencies": {
-    "electron": "^34.0.0",
-    "electron-builder": "^25.1.8"
-  },
-  "build": {
-    "appId": "com.creeperlauncher.app",
-    "productName": "Creeper Launcher",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "*.cjs",
-      "*.html",
-      "*.js",
-      "*.css",
-      "package.json",
-      "node_modules/**/*"
-    ],
-    "win": {
-      "target": ["nsis"],
-      "artifactName": "Creeper-Launcher-Setup-${version}.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true
-    }
-  }
-}
+      - name: Build installer
+        run: npm run dist
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Creeper-Launcher-Setup
+          path: release/*.exe
